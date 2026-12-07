@@ -4,7 +4,7 @@
 
 Requisitos: Node.js 24, npm y Docker con Compose para PostgreSQL 17. El proyecto se instala en la raíz de este repositorio.
 
-En una instalación nueva, copia `.env.example` a `.env` y cambia `CAMBIAME` por la contraseña de desarrollo indicada en `compose.yaml`. `.env` queda excluido de Git.
+En una instalación nueva, copia `.env.example` a `.env` y cambia `CAMBIAME` por la contraseña de desarrollo indicada en `compose.yaml`. `.env` queda excluido de Git. `CORS_ORIGIN` es la dirección de la web que puede llamar a la API (en local, `http://localhost:5173`; en Render, la de Netlify, sin `/` al final).
 
 FitVal usa el puerto local **5434**: el 5433 ya está ocupado por otro PostgreSQL en este equipo. El contenedor sigue escuchando en el 5432; `.env.example` y `compose.yaml` usan el mismo puerto local.
 

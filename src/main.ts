@@ -8,6 +8,10 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   app.setGlobalPrefix('api');
+  // Solo la web de FitVal puede llamar a la API desde el navegador
+  app.enableCors({
+    origin: process.env.CORS_ORIGIN ?? 'http://localhost:5173',
+  });
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
